@@ -1,0 +1,663 @@
+@use '../../config' as *;
+@use '../../abstract/function';
+@use '../../abstract/mixin';
+
+.campaigns {
+	width: 100%;
+	height: 100%;
+	flow-children: right;
+
+	opacity: 1;
+	blur: gaussian(0, 0, 0);
+	transform: translateX(0px);
+	transition:
+		opacity 0.25s ease-in-out 0s,
+		blur 0.25s ease-in-out 0s,
+		transform 0.25s ease-in-out 0s;
+
+	&__hide {
+		opacity: 0;
+		blur: gaussian(10, 10, 3);
+		transform: translateX(20px);
+	}
+
+	&__left {
+		width: 50%;
+		height: 100%;
+		flow-children: down;
+	}
+
+	&__right {
+		width: 50%;
+		height: 100%;
+	}
+
+	&__list {
+		width: 100%;
+		height: 100%;
+		//padding-right: 15px;
+		overflow: squish scroll;
+		flow-children: down;
+	}
+
+	&__action-bar {
+		width: 100%;
+		flow-children: right;
+
+		//padding-right: 15px;
+		margin-bottom: 12px;
+
+		&__textentry {
+			text-overflow: clip;
+			white-space: nowrap;
+			color: $bright-color;
+			height: fit-children;
+			border: $menu-pane-border;
+			border-radius: 14px;
+			padding: 8px 14px;
+			background-color: rgba($base-900, 0.92);
+			transition-property: background-color, border-color, color;
+			transition-duration: 0.18s;
+			transition-timing-function: ease-out;
+
+			#PlaceholderText {
+				color: rgba($bright-color, 0.35);
+			}
+
+			&:focus {
+				background-color: $base-900;
+				border-color: $primary-400;
+				color: $bright-color;
+			}
+
+			&:hover {
+				background-color: $base-800;
+				border-color: rgba($primary-400, 0.55);
+				color: $bright-color;
+			}
+
+			&:parentdisabled {
+				opacity: 0.5;
+			}
+		}
+	}
+
+	&__entry {
+		width: 100%;
+		height: 224px;
+
+		background-color: rgba($base-900, 0.92);
+		border: $menu-pane-border;
+		border-radius: 18px;
+
+		transition-property: background-color, border-color;
+		transition-duration: 0.2s;
+		transition-timing-function: ease-out;
+
+		$this: &;
+
+		&__spaced {
+			margin-bottom: 12px;
+		}
+
+		&:hover {
+			background-color: $base-800;
+			border-color: $primary-400;
+
+			#{$this}__inner {
+				background-color: rgba($primary-800, 0.45);
+			}
+
+			#{$this}__cover {
+				border-color: $primary-400;
+			}
+
+			#{$this}__details {
+				&__title,
+				&__author,
+				&__desc {
+					text-shadow: none;
+				}
+			}
+		}
+
+		&:active {
+			background-color: $primary-900;
+			border-color: $primary-500;
+		}
+
+		&:selected {
+			background-color: $primary-800;
+			border-color: $primary-400;
+		}
+
+		&__inner {
+			width: fill-parent-flow(1);
+			height: 100%;
+			flow-children: right;
+			padding: 15px;
+			border-radius: 18px;
+			background-color: gradient(linear, 0% 0%, 95% 0%, from(rgba(0, 0, 0, 0)), to($base-950));
+			transition-property: background-color, border-color;
+			transition-duration: 0.2s;
+			transition-timing-function: ease-out;
+		}
+
+		&__bg-image {
+			width: 100%;
+			border-radius: 18px;
+			opacity: 0.2;
+		}
+
+		&__cover {
+			width: 356px;
+			height: 200px;
+			border: $menu-pane-border;
+			border-radius: 12px;
+			transition-property: border-color, opacity;
+			transition-duration: 0.2s;
+			transition-timing-function: ease-out;
+		}
+
+		&__details {
+			flow-children: down;
+
+			margin-left: 23px;
+			vertical-align: middle;
+
+			&__logo {
+				height: 48px;
+				width: 48px;
+				vertical-align: bottom;
+				margin: 10px;
+				border-radius: 10px;
+			}
+
+			&__status {
+				height: 48px;
+				width: 48px;
+				padding: 5px;
+				border: $menu-pane-border;
+				border-radius: 10px;
+				background-color: $base-900;
+				vertical-align: bottom;
+				horizontal-align: right;
+				margin: 10px;
+				visibility: collapse;
+			}
+
+			&__title {
+				@include mixin.font-styles($use-header: true);
+				font-size: 20px;
+				color: $bright-color;
+				text-shadow: 2px 2px 4px 2 $base-950;
+				transition-property: color;
+				transition-duration: 0.18s;
+				transition-timing-function: ease-out;
+			}
+
+			&__author {
+				font-size: 12px;
+				letter-spacing: 1px;
+				color: $base-200;
+				text-shadow: 1px 1px 4px 2 $base-950;
+				transition-property: color;
+				transition-duration: 0.18s;
+				transition-timing-function: ease-out;
+			}
+
+			&__desc {
+				margin-top: 5px;
+				font-size: 15px;
+				color: $base-200;
+				text-shadow: 1px 1px 8px 2 $base-950;
+				transition-property: color;
+				transition-duration: 0.18s;
+				transition-timing-function: ease-out;
+			}
+		}
+	}
+
+	&__boxart {
+		// this is a nasty workaround to borders disappearing while the panel is
+		// animated by specific properties, such as opacity. the animation here
+		// is handled by a container panel while the actual style is a child of this
+		// panel. yes, the layout is horribly nested but w/e this works for the time being.
+		&__container {
+			width: 500px;
+			horizontal-align: center;
+			vertical-align: center;
+
+			opacity: 0;
+			transform: translateX(0px);
+
+			&__anim {
+				transition:
+					opacity 0.2s ease-in-out 0s,
+					transform 0.3s ease-in-out 0s;
+			}
+
+			&__show {
+				opacity: 1;
+				transform: translateX(-20px);
+			}
+		}
+
+		// ditto for __bg__switch (i hate myself)
+		&__border {
+			width: 100%;
+			border: $menu-pane-border;
+			border-radius: 18px;
+			background-color: rgba($base-900, 0.94);
+			transition-property: border-color, background-color;
+			transition-duration: 0.2s;
+			transition-timing-function: ease-out;
+		}
+
+		&__bg {
+			width: 100%;
+			border-radius: 18px;
+			flow-children: down;
+
+			&__switch {
+				animation-name: FadeIn;
+				animation-duration: 0.2s;
+				animation-timing-function: ease-out;
+				animation-iteration-count: 1;
+			}
+		}
+
+		&__top {
+			min-width: 498px;
+			min-height: 748px;
+			border-bottom: $menu-pane-border;
+			border-radius: 18px 18px 0px 0px;
+		}
+
+		&__image {
+			width: 100%;
+			height: width-percentage(1);
+			border-radius: 18px 18px 0px 0px;
+		}
+
+		&__detail {
+			&__text {
+				vertical-align: center;
+				letter-spacing: 1px;
+				font-weight: bold;
+				font-size: 20px;
+				color: $bright-color;
+				transform: translateY(-3px);
+				max-height: 25px;
+			}
+		}
+
+		&__bottom {
+			margin: 15px;
+			width: 100%;
+			flow-children: down;
+		}
+
+		&__status {
+			height: 48px;
+			width: 48px;
+			padding: 5px;
+			border: $menu-pane-border;
+			border-radius: 10px;
+			background-color: $base-900;
+			margin: 10px;
+			visibility: collapse;
+		}
+
+		&__text {
+			letter-spacing: 1px;
+			font-size: 16px;
+			color: $base-200;
+			max-height: 22px;
+
+			&__small {
+				letter-spacing: 1px;
+				font-size: 14px;
+				color: $base-300;
+			}
+		}
+
+		&__spacer {
+			margin-bottom: 10px;
+		}
+	}
+}
+
+.selected-campaign {
+	width: 100%;
+	height: 100%;
+
+	margin: -30px;
+
+	opacity: 0;
+	blur: gaussian(10, 10, 3);
+
+	$root: &;
+
+	&__anim {
+		transition:
+			opacity 0.2s ease-in-out 0s,
+			blur 0.2s ease-in-out 0s;
+
+		#{$root}__background {
+			transition: transform 0.25s ease-in-out 0s;
+		}
+
+		#{$root}__container {
+			transition: transform 0.2s ease-in-out 0s;
+		}
+	}
+
+	&__show {
+		opacity: 1;
+		blur: gaussian(0, 0, 0);
+
+		#{$root}__background {
+			transform: scaleX(1) scaleY(1);
+		}
+
+		#{$root}__container {
+			transform: translateX(0px);
+		}
+	}
+
+	&__container {
+		width: 100%;
+		height: 100%;
+		margin: 80px;
+
+		transform: translateX(-25px);
+	}
+
+	&__controls {
+		width: 30%;
+		height: 100%;
+
+		margin-right: 0px;
+
+		flow-children: down;
+
+		&__inner {
+			width: 100%;
+			vertical-align: bottom;
+			flow-children: down;
+
+			background-color: rgba($base-900, 0.94);
+			border: $menu-pane-border;
+			border-radius: 16px;
+		}
+
+		&__button {
+			width: 100%;
+			flow-children: right;
+
+			padding: 18px 20px;
+			border-radius: 12px;
+			tooltip-position: right;
+			tooltip-body-position: 50% 50%;
+
+			transition-property: background-color, border-color, color;
+			transition-duration: 0.18s;
+			transition-timing-function: ease-out;
+
+			$this: &;
+
+			&__lined {
+				border-bottom: 1px solid $base-800;
+			}
+
+			&__text {
+				@include mixin.font-styles($use-header: true);
+				color: $bright-color;
+				vertical-align: middle;
+				font-size: 20px;
+				transition-property: color;
+				transition-duration: 0.18s;
+				transition-timing-function: ease-out;
+			}
+
+			&:disabled {
+				background-color: rgba($base-950, 0.5);
+				border-color: rgba($base-700, 0.1);
+
+				#{$this}__text {
+					color: rgba($button-text-disabled, 0.5);
+				}
+			}
+
+			&:hover:not(:disabled) {
+				background-color: $primary-800;
+				border-color: rgba($primary-400, 0.55);
+			}
+
+			&:active:not(:disabled) {
+				background-color: $primary-700;
+			}
+		}
+	}
+
+	&__lister {
+		width: 100%;
+		height: fill-parent-flow(1);
+		flow-children: down;
+		overflow: squish scroll;
+
+		&__header {
+			min-width: 272px;
+			text-align: center;
+			padding: 18px 20px;
+
+			// account for funny line-height business
+			padding-top: 13px;
+			transform: translateY(1px);
+
+			border: $menu-pane-border;
+			border-bottom-width: 0px;
+			border-radius: 16px 16px 0px 0px;
+			background-color: rgba($base-900, 0.94);
+
+			@include mixin.font-styles($use-header: true);
+			font-size: 24px;
+			color: $bright-color;
+		}
+
+		&__body {
+			width: 100%;
+			height: 100%;
+			flow-children: down;
+			border: $menu-pane-border;
+			border-radius: 0px 0px 16px 16px;
+			background-color: rgba($base-900, 0.94);
+		}
+
+		&__container {
+			width: 48%;
+			height: 70%;
+			flow-children: down;
+			vertical-align: bottom;
+		}
+
+		&__button {
+			@extend .selected-campaign__controls__button;
+
+			border-top: $menu-pane-border;
+			border-radius: 12px;
+
+			&__text {
+				@extend .selected-campaign__controls__button__text;
+			}
+		}
+	}
+
+	&__background {
+		width: 100%;
+		height: 100%;
+		transform: scaleX(1.05) scaleY(1.05);
+	}
+
+	&__logo {
+		width: 100%;
+		height: 130px;
+	}
+
+	&__title {
+		@include mixin.font-styles($use-header: true);
+		font-size: 32px;
+		color: $bright-color;
+	}
+
+	&__authors {
+		font-weight: light;
+		font-size: 16px;
+		color: $base-200;
+		letter-spacing: 1px;
+	}
+
+	&__description {
+		width: 100%;
+		height: 100%;
+
+		margin-top: 15px;
+		border: $menu-pane-border;
+		border-radius: 14px;
+		background-color: rgba($base-950, 0.65);
+
+		&__text {
+			overflow: squish scroll;
+			padding: 15px;
+			color: $bright-color;
+		}
+	}
+}
+
+.saves {
+	&__container {
+		width: 100%;
+		tooltip-body-position: 50% 50%;
+	}
+
+	&__entry {
+		width: 100%;
+		border-radius: 14px;
+		transition-property: background-color, border-color;
+		transition-duration: 0.18s;
+		transition-timing-function: ease-out;
+
+		$this: &;
+
+		&__lined {
+			border-bottom: 1px solid $base-800;
+		}
+
+		&__inner {
+			@extend .campaigns__entry__inner;
+
+			height: fit-children;
+			border-radius: 14px;
+			background-color: none;
+			background-image: none;
+		}
+
+		&__cover {
+			width: 240px;
+			height: 135px;
+			vertical-align: center;
+
+			border: $menu-pane-border;
+			border-radius: 10px;
+			transition-property: border-color, opacity;
+			transition-duration: 0.18s;
+			transition-timing-function: ease-out;
+
+			&__short {
+				height: 64px;
+			}
+		}
+
+		&__details {
+			@extend .campaigns__entry__details;
+			&__title {
+				@include mixin.font-styles($use-header: true);
+				font-size: 26px;
+				color: $bright-color;
+			}
+
+			&__desc {
+				margin-top: 5px;
+				font-size: 18px;
+				color: $base-200;
+			}
+		}
+
+		&:disabled {
+			#{$this}__cover,
+			#{$this}__details {
+				opacity: 0.5;
+				wash-color: $button-text-disabled;
+			}
+		}
+
+		&:hover:not(:disabled) {
+			background-color: $primary-800;
+		}
+
+		&__delete {
+			margin-right: 30px;
+			width: 48px;
+			height: 48px;
+			border-radius: 12px;
+			horizontal-align: right;
+			vertical-align: center;
+			transition-property: background-color, border-color;
+			transition-duration: 0.18s;
+			transition-timing-function: ease-out;
+		}
+	}
+}
+
+.chapters {
+	&__entry {
+		width: 100%;
+		border-radius: 14px;
+		transition-property: background-color, border-color;
+		transition-duration: 0.18s;
+		transition-timing-function: ease-out;
+
+		&__lined {
+			@extend .saves__entry__lined;
+		}
+
+		&__inner {
+			@extend .saves__entry__inner;
+		}
+
+		&__cover {
+			@extend .saves__entry__cover;
+		}
+
+		&__details {
+			@extend .saves__entry__details;
+			&__title {
+				font-size: 20px;
+				color: $base-200;
+				letter-spacing: 1px;
+			}
+
+			&__desc {
+				@include mixin.font-styles($use-header: true);
+				margin-top: 5px;
+				font-size: 28px;
+				color: $bright-color;
+			}
+		}
+
+		&:hover {
+			@extend .saves__entry, :hover;
+		}
+	}
+}

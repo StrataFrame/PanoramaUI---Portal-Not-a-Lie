@@ -1,0 +1,308 @@
+@use '../../config' as *;
+@use '../../abstract/function';
+@use '../../abstract/mixin';
+
+.content {
+	&__left {
+		width: 50%;
+		height: 100%;
+		flow-children: down;
+	}
+
+	&__action-bar {
+		width: 100%;
+		flow-children: right;
+	}
+}
+
+.addons {
+	width: 100%;
+	height: 100%;
+	flow-children: down;
+
+	border: $menu-pane-border;
+	border-radius: 18px;
+	background-color: rgba($base-900, 0.92);
+	transition-property: background-color, border-color;
+	transition-duration: 0.2s;
+	transition-timing-function: ease-out;
+
+	&__action-bar {
+		width: 100%;
+		height: fit-children;
+		flow-children: right;
+
+		border-bottom: $menu-pane-border;
+		border-radius: 18px 18px 0px 0px;
+		background-color: rgba($base-900, 0.95);
+		padding: 15px;
+		transition-property: background-color, border-color;
+		transition-duration: 0.18s;
+		transition-timing-function: ease-out;
+	}
+
+	&__list {
+		width: 100%;
+		height: 100%;
+		overflow: squish scroll;
+		flow-children: down;
+
+		border-radius: 0px 0px 18px 18px;
+		background-color: rgba($base-950, 0.85);
+	}
+
+	&__entry {
+		width: 100%;
+		height: fit-children;
+		flow-children: right;
+
+		padding: 15px;
+		padding-right: 20px;
+		border-radius: 14px;
+		transition-property: background-color, border-color;
+		transition-duration: 0.18s;
+		transition-timing-function: ease-out;
+
+		&:hover {
+			background-color: rgba($primary-800, 0.55);
+		}
+
+		&:active {
+			background-color: $primary-800;
+		}
+
+		&:selected {
+			background-color: $primary-800;
+		}
+
+		&__left {
+			width: fill-parent-flow(1);
+			flow-children: right;
+		}
+
+		&__cover {
+			width: 128px;
+			height: 128px;
+
+			border: $menu-pane-border;
+			border-radius: 12px;
+			transition-property: border-color, opacity;
+			transition-duration: 0.18s;
+			transition-timing-function: ease-out;
+		}
+
+		&__details {
+			flow-children: down;
+
+			margin-left: 15px;
+			vertical-align: middle;
+
+			&__title {
+				@include mixin.font-styles($use-header: true);
+				font-size: 22px;
+				color: $bright-color;
+				transition-property: color;
+				transition-duration: 0.18s;
+				transition-timing-function: ease-out;
+			}
+
+			&__desc {
+				margin-top: 5px;
+				font-size: 16px;
+				color: $base-200;
+				transition-property: color;
+				transition-duration: 0.18s;
+				transition-timing-function: ease-out;
+			}
+
+			&__source {
+				font-size: 14px;
+				color: $base-400;
+				font-weight: light;
+				letter-spacing: 1px;
+				transition-property: color;
+				transition-duration: 0.18s;
+				transition-timing-function: ease-out;
+			}
+		}
+
+		&__right {
+		}
+
+		&__checkbox {
+			height: 32px;
+
+			margin-left: 10px;
+			& > .TickBox {
+				margin-right: 0px;
+			}
+		}
+	}
+}
+
+.selected-addon {
+	width: 50%;
+	height: 100%;
+	flow-children: down;
+
+	margin-left: 20px;
+	padding: 15px;
+	border: $menu-pane-border;
+	border-radius: 18px;
+	background-color: rgba($base-900, 0.92);
+	transition-property: background-color, border-color;
+	transition-duration: 0.2s;
+	transition-timing-function: ease-out;
+
+	&__cover {
+		min-width: 193px;
+		height: 192px;
+
+		border: $menu-pane-border;
+		border-radius: 14px;
+		margin-right: 15px;
+	}
+
+	&__title {
+		@include mixin.font-styles($use-header: true);
+		font-size: 28px;
+		color: $bright-color;
+	}
+
+	&__authors {
+		font-weight: light;
+		font-size: 16px;
+		color: $base-200;
+		letter-spacing: 1px;
+	}
+
+	&__description {
+		width: 100%;
+		height: 100%;
+
+		margin-top: 15px;
+		border: $menu-pane-border;
+		border-radius: 14px;
+		background-color: rgba($base-950, 0.65);
+
+		&__text {
+			overflow: squish scroll;
+			padding: 15px;
+			color: $bright-color;
+		}
+	}
+}
+
+.mounts {
+	width: 100%;
+	height: 100%;
+	flow-children: down;
+
+	border: $menu-pane-border;
+	border-radius: 18px;
+	background-color: rgba($base-900, 0.92);
+	transition-property: background-color, border-color;
+	transition-duration: 0.2s;
+	transition-timing-function: ease-out;
+
+	&__disclaimer {
+		width: 100%;
+		padding: 12px 14px;
+		background-color: rgba($error, 0.25);
+		border-bottom: $menu-pane-border;
+		border-radius: 18px 18px 0px 0px;
+		transition-property: background-color, border-color;
+		transition-duration: 0.18s;
+		transition-timing-function: ease-out;
+
+		$this: &;
+
+		&__icon {
+			vertical-align: center;
+			wash-color: $bright-color;
+			margin-right: 8px;
+			transition-property: wash-color;
+			transition-duration: 0.18s;
+			transition-timing-function: ease-out;
+		}
+
+		&__text {
+			font-weight: bold;
+			color: $bright-color;
+			transition-property: color;
+			transition-duration: 0.18s;
+			transition-timing-function: ease-out;
+		}
+
+		&__small-text {
+			color: $base-200;
+			font-size: 16px;
+			transition-property: color;
+			transition-duration: 0.18s;
+			transition-timing-function: ease-out;
+		}
+
+		&:hover {
+			background-color: rgba($error, 0.38);
+
+			#{$this}__text,
+			#{$this}__small-text {
+				color: $base-50;
+			}
+
+			#{$this}__icon {
+				wash-color: $base-50;
+			}
+		}
+	}
+
+	&__list {
+		width: 100%;
+		height: fill-parent-flow(1);
+		overflow: squish scroll;
+		flow-children: down;
+
+		border-radius: 0px 0px 18px 18px;
+		background-color: rgba($base-950, 0.85);
+	}
+
+	&__entry {
+		width: 100%;
+		flow-children: right;
+
+		padding: 15px;
+		border-bottom: $menu-pane-border;
+		border-radius: 14px;
+		transition-property: background-color, border-color;
+		transition-duration: 0.18s;
+		transition-timing-function: ease-out;
+
+		&:hover {
+			background-color: rgba($primary-800, 0.5);
+		}
+
+		&__cover {
+			width: 230px;
+			height: 108px;
+
+			border: $menu-pane-border;
+			border-radius: 12px;
+			margin-right: 23px;
+		}
+
+		&__details {
+			flow-children: down;
+			vertical-align: center;
+
+			&__title {
+				@include mixin.font-styles($use-header: true);
+				font-size: 32px;
+				color: $bright-color;
+			}
+
+			&__appid {
+				color: $base-200;
+			}
+		}
+	}
+}

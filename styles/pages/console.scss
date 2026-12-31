@@ -1,0 +1,109 @@
+@use '../config' as *;
+
+.console {
+	&__outer {
+		width: 1024px;
+		height: 768px;
+		min-width: 200px; /* Used for resize dragging! */
+		min-height: 200px; /* ditto */
+		background-color: rgba($base-950, 0.96);
+		padding: 4px 20px 20px 20px;
+		border: $menu-pane-border;
+		border-radius: 16px;
+		transition-property: background-color, border-color;
+		transition-duration: 0.2s;
+		transition-timing-function: ease-out;
+	}
+
+	&__main {
+		flow-children: down;
+	}
+
+	&__inner {
+		width: 100%;
+		height: fill-parent-flow(1);
+		flow-children: down;
+	}
+
+	&__message-target > MultiselectLabel {
+		text-shadow-fast: none;
+		font-family: $font-monospace;
+		font-size: $font-console-default-size;
+		color: $bright-color;
+		margin-right: 16px;
+	}
+
+	&__top-splitter {
+		height: $separator-height;
+		min-width: 100%;
+		border-radius: $seperator-radius;
+		background-color: $base-700;
+	}
+
+	&__message-target {
+		margin-top: 8px;
+		margin-bottom: 8px;
+
+		overflow: squish scroll;
+		height: fill-parent-flow(1);
+		flow-children: up;
+	}
+
+	&__move-drag-area {
+		width: 100%;
+		flow-children: right;
+		padding-top: 10px;
+		padding-bottom: 6px;
+	}
+
+	&__resize-drag-knob {
+		horizontal-align: right;
+		vertical-align: bottom;
+		margin: -8px;
+		width: 16px;
+		height: 16px;
+		border-radius: 8px;
+		background-color: rgba($primary-400, 0.45);
+		transition-property: background-color, opacity;
+		transition-duration: 0.16s;
+		transition-timing-function: ease-out;
+
+		&:hover {
+			background-color: $primary-400;
+		}
+	}
+
+	&__header {
+		vertical-align: center;
+		font-size: 30px;
+		color: $bright-color;
+	}
+
+	&__input {
+		font-family: $font-monospace;
+		font-size: $font-default-size;
+		text-overflow: clip;
+		white-space: nowrap;
+		color: $bright-color;
+		height: fit-children;
+		padding: 8px 12px;
+		border: 1px solid $base-700;
+		border-radius: 12px;
+		background-color: $base-900;
+		transition-property: background-color, border-color, color;
+		transition-duration: 0.18s;
+		transition-timing-function: ease-out;
+
+		&:focus {
+			background-color: $base-800;
+			border-color: $primary-400;
+			color: $bright-color;
+		}
+
+		&:hover {
+			background-color: $base-800;
+			border-color: rgba($primary-400, 0.55);
+			color: $bright-color;
+		}
+	}
+}

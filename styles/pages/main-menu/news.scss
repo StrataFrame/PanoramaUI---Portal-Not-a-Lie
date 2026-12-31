@@ -1,0 +1,13 @@
+@use '../../config' as *;
+@use '../../abstract/function';
+@use '../../abstract/mixin';
+
+.home {
+	&__news {
+		visibility: collapse;
+		height: 0px;
+		width: 0px;
+		margin: 0px;
+		padding: 0px;
+	}
+}

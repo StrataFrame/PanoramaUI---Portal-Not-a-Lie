@@ -1,0 +1,307 @@
+@use 'sass:color';
+@use 'config' as *;
+
+// ============================================================================
+// MATERIAL DESIGN 3 (DARK BLUE TONAL) - MAIN MENU, TOPNAV & HOME OVERRIDES
+// ============================================================================
+
+.mainmenu {
+	background-color: $base-950;
+}
+
+// ----------------------------------------------------------------------------
+// TOP NAVIGATION BAR
+// ----------------------------------------------------------------------------
+
+.topnav {
+	background-color: rgba($base-900, 0.92);
+	border-bottom: 1px solid rgba($bright-color, 0.1);
+	padding: 8px 16px;
+	transition-property: background-color, border-color;
+	transition-duration: 0.22s;
+	transition-timing-function: $easeOutCubic;
+
+	&__logo {
+		border-radius: 10px;
+		transition-property: transform, opacity;
+		transition-duration: 0.22s;
+		transition-timing-function: $easeOutCubic;
+
+		&:hover {
+			transform: scale(1.02);
+		}
+	}
+
+	&__button {
+		background-color: rgba($base-800, 0.72);
+		border: 1px solid rgba($bright-color, 0.08);
+		border-radius: 14px;
+		margin: 0 4px;
+		transition-property: background-color, border-color, transform;
+		transition-duration: 0.2s;
+		transition-timing-function: $easeOutCubic;
+
+		&:hover {
+			background-color: rgba($primary-800, 0.85);
+			border-color: rgba($primary-400, 0.55);
+			transform: translateY(-1px);
+		}
+
+		&:active {
+			background-color: rgba($primary-700, 0.92);
+			transform: scale(0.98);
+		}
+
+		&:selected,
+		&[activated='true'] {
+			background-color: rgba($primary-800, 0.95);
+			border-color: $primary-500;
+		}
+
+		&__content {
+			border-radius: 12px;
+			transition-property: opacity, transform;
+			transition-duration: 0.18s;
+			transition-timing-function: $easeOutCubic;
+		}
+
+		& .text {
+			color: $bright-color;
+			transition-property: color;
+			transition-duration: 0.18s;
+			transition-timing-function: $easeOutCubic;
+		}
+
+		&:hover .text,
+		&:selected .text,
+		&[activated='true'] .text {
+			color: $base-50;
+		}
+	}
+}
+
+// ----------------------------------------------------------------------------
+// MAIN MENU CONTAINERS & PAGE TRANSITIONS
+// ----------------------------------------------------------------------------
+
+.mainmenu {
+	&__container {
+		border-radius: 0px;
+	}
+
+	&__home-container {
+		border-radius: 20px;
+		transition-property: opacity, transform;
+		transition-duration: 0.25s;
+		transition-timing-function: $easeOutCubic;
+	}
+
+	&__page-container {
+		background-color: rgba($base-950, 0.88);
+		border-radius: 20px;
+		transition-property: opacity, transform;
+		transition-duration: 0.24s;
+		transition-timing-function: $easeOutCubic;
+
+		&--hidden {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+	}
+}
+
+// ----------------------------------------------------------------------------
+// HOME & PAUSE CARDS / PROMPTS (ROUNDED CORNERS + SMOOTH HOVER/CLICK)
+// ----------------------------------------------------------------------------
+
+.home {
+	&__prompt {
+		background-color: $base-900;
+		border: 1px solid rgba($bright-color, 0.1);
+		border-radius: 18px;
+		overflow: clip;
+		transition-property: background-color, border-color, transform;
+		transition-duration: 0.22s;
+		transition-timing-function: $easeOutCubic;
+
+		&:hover {
+			background-color: $base-800;
+			border-color: rgba($primary-400, 0.65);
+			transform: translateY(-2px);
+		}
+
+		&:active {
+			background-color: $primary-900;
+			border-color: $primary-500;
+			transform: scale(0.99);
+		}
+
+		&:disabled {
+			opacity: 0.65;
+		}
+
+		&__image {
+			border-radius: 18px;
+			transition-property: transform, opacity;
+			transition-duration: 0.28s;
+			transition-timing-function: $easeOutCubic;
+		}
+
+		&:hover &__image {
+			transform: scale(1.03);
+		}
+
+		&__gradient {
+			border-radius: 18px;
+			background: linear-gradient(
+				180deg,
+				rgba($base-950, 0.15) 0%,
+				rgba($base-950, 0.78) 100%
+			);
+			transition-property: opacity;
+			transition-duration: 0.22s;
+			transition-timing-function: $easeOutCubic;
+		}
+
+		&__content,
+		&__short__content {
+			border-radius: 18px;
+		}
+	}
+
+	&__heading {
+		color: $bright-color;
+		transition-property: color, transform;
+		transition-duration: 0.2s;
+		transition-timing-function: $easeOutCubic;
+	}
+
+	&__subheading {
+		color: $base-200;
+		transition-property: color;
+		transition-duration: 0.2s;
+		transition-timing-function: $easeOutCubic;
+	}
+
+	&__prompt:hover &__heading {
+		color: $base-50;
+	}
+
+	// ------------------------------------------------------------------------
+	// NEWS / PORTAL NOT A LIE BOTTOM PANEL
+	// ------------------------------------------------------------------------
+
+	&__news {
+		background-color: rgba($base-900, 0.86);
+		border: 1px solid rgba($bright-color, 0.1);
+		border-radius: 20px;
+		padding: 10px;
+		transition-property: background-color, border-color;
+		transition-duration: 0.22s;
+		transition-timing-function: $easeOutCubic;
+
+		&__nav-btn {
+			background-color: $base-800;
+			border: 1px solid rgba($bright-color, 0.1);
+			border-radius: 12px;
+			transition-property: background-color, border-color, transform;
+			transition-duration: 0.18s;
+			transition-timing-function: $easeOutCubic;
+
+			&:hover {
+				background-color: $primary-800;
+				border-color: rgba($primary-400, 0.6);
+				transform: scale(1.05);
+			}
+
+			&:active {
+				background-color: $primary-700;
+				transform: scale(0.96);
+			}
+		}
+
+		&__content {
+			background-color: $base-900;
+			border: 1px solid rgba($bright-color, 0.08);
+			border-radius: 16px;
+			overflow: clip;
+			transition-property: background-color, border-color, transform;
+			transition-duration: 0.22s;
+			transition-timing-function: $easeOutCubic;
+
+			&:hover {
+				background-color: $base-800;
+				border-color: rgba($primary-400, 0.55);
+				transform: translateY(-1px);
+			}
+
+			&:active {
+				transform: scale(0.99);
+			}
+
+			&__bg-image,
+			&__container,
+			&__image {
+				border-radius: 16px;
+			}
+
+			&__details {
+				&__header {
+					color: $bright-color;
+				}
+
+				&__desc {
+					color: $base-200;
+				}
+			}
+
+			&__progress {
+				border-radius: 8px;
+				overflow: clip;
+			}
+		}
+	}
+
+	// ------------------------------------------------------------------------
+	// CAMPAIGN DETAIL CARD (PAUSE MENU)
+	// ------------------------------------------------------------------------
+
+	&__campaign-detail {
+		background-color: $base-900;
+		border: 1px solid rgba($bright-color, 0.1);
+		border-radius: 20px;
+		overflow: clip;
+		transition-property: border-color, background-color;
+		transition-duration: 0.22s;
+		transition-timing-function: $easeOutCubic;
+
+		&:hover {
+			border-color: rgba($primary-400, 0.5);
+		}
+
+		&__bg-image,
+		&__container,
+		&__image {
+			border-radius: 16px;
+		}
+
+		&__right__button {
+			background-color: $primary-800;
+			border: 1px solid rgba($primary-400, 0.5);
+			border-radius: 12px;
+			transition-property: background-color, border-color, transform;
+			transition-duration: 0.2s;
+			transition-timing-function: $easeOutCubic;
+
+			&:hover {
+				background-color: $primary-700;
+				transform: translateY(-1px);
+			}
+
+			&:active {
+				background-color: $primary-600;
+				transform: scale(0.98);
+			}
+		}
+	}
+}

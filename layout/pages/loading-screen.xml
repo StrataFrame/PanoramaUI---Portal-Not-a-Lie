@@ -1,0 +1,52 @@
+<root>
+	<styles>
+		<include src="file://{resources}/styles/main.scss" />
+	</styles>
+
+	<scripts>
+		<include src="file://{scripts}/pages/loading-screen.ts" />
+	</scripts>
+
+	<Panel class="loadingscreen">
+		<Image
+			id="BackgroundMapImage1"
+			class="loadingscreen__background loadingscreen__background-image1"
+			src=""
+			scaling="stretch"
+		/>
+		<Image
+			id="BackgroundMapImage2"
+			class="loadingscreen__background loadingscreen__background-image2"
+			src=""
+			scaling="stretch"
+		/>
+
+		<!-- todo: set the logo dynamically -->
+		<!-- Disabled until further notice
+		<AnimatedImageStrip
+			id="Logo"
+			class="loadingscreen__logo"
+			animating="true"
+			defaultframe="0"
+			frametime="125ms"
+			src=""
+			defaultsrc="file://{images}/menu/p2ce/spinner_strip.tga"
+			scaling="stretch-to-cover-preserve-aspect"
+		/>
+		-->
+
+		<Panel class="loadingscreen__fade--dark" />
+		<Panel id="LoadingScreenContents" class="loadingscreen__contents" />
+
+		<Panel id="" class="full-width full-height">
+		</Panel>
+
+		<Panel class="loadingscreen__progress-panel">
+			<Panel class="full-width">
+				<Label id="ProgressStatusText" class="loadingscreen__details" text="Progress" />
+				<Label id="PercentText" class="loadingscreen__percentage-label" text="{d:percent}%" />
+			</Panel>
+			<ProgressBar id="ProgressBar" class="progressbar loadingscreen__progressbar" />
+		</Panel>
+	</Panel>
+</root>
